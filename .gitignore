@@ -1,0 +1,30 @@
+# Build output
+target/
+
+# Database files (created at runtime, per machine)
+data/
+uploads/
+
+# IDE
+.idea/
+*.iml
+.vscode/
+*.class
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+
+
+
+
+
+
+
+
+
+
+
