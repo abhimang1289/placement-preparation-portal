@@ -2,24 +2,148 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<title>Placement Preparation Portal</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Placement Preparation Portal — Get Placement-Ready</title>
 <link rel="stylesheet" href="/css/style.css">
 </head>
 <body>
-<header><h1>Placement Preparation Portal</h1><a href="/login.html">Login</a></header>
+<header class="site-header">
+  <a class="brand" href="/index.html"><span class="brand-mark">P</span> Placement Preparation Portal</a>
+  <nav class="nav-links">
+    <a href="#features">Features</a>
+    <a href="#how">How it works</a>
+    <a href="#faq">FAQ</a>
+  </nav>
+  <a class="btn btn-header" href="/login.html">Login</a>
+</header>
+
+<section class="hero">
+  <div class="hero-inner">
+    <span class="hero-badge">100% free &middot; No hidden charges</span>
+    <h1>Get placement-ready &mdash; one quiz at a time.</h1>
+    <p class="lede">Timed aptitude and technical quizzes, instant honest scores, and a place to keep your resume &mdash; everything you need to prepare for campus placements, in one free portal.</p>
+    <div class="hero-cta">
+      <a class="btn btn-accent" href="/login.html">Login / Register</a>
+      <a class="btn btn-ghost" href="#features">See what you get</a>
+    </div>
+    <div class="demo-strip">
+      <div><span class="demo-label">Try it now &mdash; demo student</span><b>demo@student.com</b> / <b>demo123</b></div>
+      <div><span class="demo-label">Demo admin</span><b>admin@portal.com</b> / <b>admin123</b></div>
+    </div>
+    <div class="hero-stats">
+      <div class="stat"><b>10</b><span>questions per quiz</span></div>
+      <div class="stat"><b>10 min</b><span>on the clock</span></div>
+      <div class="stat"><b>2</b><span>quiz categories</span></div>
+      <div class="stat"><b>&#8377;0</b><span>forever free</span></div>
+    </div>
+  </div>
+</section>
+
 <main>
-  <div class="card">
-    <h2>Prepare for placements, in one place</h2>
-    <p>Register as a student, take aptitude and technical quizzes, see your score instantly,
-       track your past results, and upload your resume.</p>
-    <p class="muted">Admins can manage questions, students and results.</p>
-    <a class="btn" href="/login.html">Login / Register</a>
-  </div>
-  <div class="card">
-    <h3>Demo accounts</h3>
-    <p>Student: <b>demo@student.com</b> / <b>demo123</b></p>
-    <p>Admin: <b>admin@portal.com</b> / <b>admin123</b></p>
-  </div>
+  <section id="features" class="section">
+    <p class="eyebrow">What you get</p>
+    <h2>Everything you need to prepare</h2>
+    <p class="section-sub">Six tools that take you from first practice to interview-ready &mdash; all free, all in your browser.</p>
+    <div class="features-grid">
+      <div class="feature-card">
+        <div class="feature-icon tint-amber">&#9719;</div>
+        <h3>Timed Aptitude Quizzes</h3>
+        <p>10 questions, 10 minutes. Quant, logical reasoning and verbal &mdash; the exact mix campus tests use.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon tint-blue">&lt;/&gt;</div>
+        <h3>Timed Technical Quizzes</h3>
+        <p>10 questions, 10 minutes. Java, DBMS, operating systems, networking and data structures.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon tint-navy">&#10003;</div>
+        <h3>Instant, Honest Scores</h3>
+        <p>Scoring happens on the server and answers never reach your browser, so a score can never be faked.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon tint-blue">&#8599;</div>
+        <h3>Your Progress, Saved</h3>
+        <p>Every attempt is stored. Your past-results history shows scores and accuracy, so you can watch yourself improve.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon tint-navy">&#8679;</div>
+        <h3>Resume In One Place</h3>
+        <p>Upload your resume (PDF, DOC or DOCX, up to 5 MB), download it anytime, and let admins review it too.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon tint-amber">&#9783;</div>
+        <h3>Admin Control Panel</h3>
+        <p>Role-based admin access to add, edit and delete questions, and view every student and result. Passwords are BCrypt-hashed.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="how" class="section">
+    <p class="eyebrow">How it works</p>
+    <h2>From sign-up to score in three steps</h2>
+    <p class="section-sub">No setup, no installation. You can be inside your first quiz within two minutes.</p>
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">01</div>
+        <h3>Create your free account</h3>
+        <p>Register as a student in under a minute &mdash; or skip straight in with the demo login.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">02</div>
+        <h3>Pick a quiz and start</h3>
+        <p>Choose Aptitude or Technical. Ten questions, a ten-minute timer, no distractions.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">03</div>
+        <h3>See your score instantly</h3>
+        <p>Your result appears the moment you submit, and every attempt is saved to your history.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq" class="section">
+    <p class="eyebrow">FAQ</p>
+    <h2>Questions, answered</h2>
+    <p class="section-sub">The things students ask most before their first quiz.</p>
+    <details class="faq-item">
+      <summary>What does this portal cover?</summary>
+      <p>Aptitude and technical quizzes with a timer, instant server-side scoring, a history of your past results, and resume upload and download. Admins get a full control panel for questions, students and results.</p>
+    </details>
+    <details class="faq-item">
+      <summary>How does a quiz work?</summary>
+      <p>Pick a category, answer 10 questions within 10 minutes, and submit. Your score, correct-answers count and attempt are shown instantly &mdash; and saved, so you can track your progress over time.</p>
+    </details>
+    <details class="faq-item">
+      <summary>Can the score be faked?</summary>
+      <p>No. Scoring happens on the server: the correct answers are never sent to your browser, so there is nothing to inspect or change. The score you see is the score you earned.</p>
+    </details>
+    <details class="faq-item">
+      <summary>Is it really free?</summary>
+      <p>Yes &mdash; 100% free, with no hidden charges and no card. Registration, quizzes, results and resume upload all cost nothing.</p>
+    </details>
+    <details class="faq-item">
+      <summary>Do I need to install anything?</summary>
+      <p>No. Everything runs in your browser. You can try it right now with the demo student account &mdash; no registration needed.</p>
+    </details>
+  </section>
 </main>
+
+<section class="cta-band">
+  <h2>Ready to get placement-ready?</h2>
+  <p>Join free, take your first quiz, and see where you stand &mdash; in ten minutes.</p>
+  <a class="btn btn-accent" href="/login.html">Login / Register</a>
+</section>
+
+<footer>
+  <p class="footer-brand">Placement Preparation Portal</p>
+  <nav class="footer-nav">
+    <a href="#features">Features</a>
+    <a href="#how">How it works</a>
+    <a href="#faq">FAQ</a>
+    <a href="/login.html">Login</a>
+  </nav>
+  <p>100% free &middot; No hidden charges &middot; No installation</p>
+  <p>&copy; 2026 Placement Preparation Portal &mdash; Practice. Score. Get placed.</p>
+</footer>
 </body>
 </html>
