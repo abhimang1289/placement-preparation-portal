@@ -1,0 +1,30 @@
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: Arial, Helvetica, sans-serif; background: #f2f4f8; color: #222; line-height: 1.5; }
+header { background: #1f3864; color: #fff; padding: 14px 24px; display: flex; justify-content: space-between; align-items: center; }
+header h1 { font-size: 20px; }
+header a, header button { color: #fff; text-decoration: none; background: none; border: none; cursor: pointer; font-size: 14px; }
+header button:hover, header a:hover { text-decoration: underline; }
+main { max-width: 900px; margin: 24px auto; padding: 0 16px; }
+.card { background: #fff; border-radius: 8px; padding: 20px; margin-bottom: 16px; box-shadow: 0 1px 4px rgba(0,0,0,.1); }
+h2 { margin-bottom: 12px; color: #1f3864; }
+h3 { margin: 12px 0 8px; color: #1f3864; }
+label { display: block; margin: 10px 0 4px; font-weight: bold; }
+input[type=text], input[type=email], input[type=password], input[type=file], select, textarea { width: 100%; padding: 9px; border: 1px solid #ccc; border-radius: 5px; font-size: 15px; }
+button, .btn { background: #1f3864; color: #fff; border: none; padding: 10px 18px; border-radius: 5px; cursor: pointer; font-size: 15px; margin-top: 12px; text-decoration: none; display: inline-block; }
+button:hover, .btn:hover { background: #2a4a80; }
+button.secondary { background: #666; }
+button.danger { background: #b3261e; }
+button.small { padding: 5px 10px; font-size: 13px; margin: 0 4px 0 0; }
+.error { color: #b3261e; margin-top: 10px; }
+.success { color: #137333; margin-top: 10px; }
+table { width: 100%; border-collapse: collapse; margin-top: 10px; }
+th, td { border: 1px solid #ddd; padding: 8px; text-align: left; font-size: 14px; }
+th { background: #eef2f8; }
+.question { border: 1px solid #ddd; border-radius: 6px; padding: 14px; margin-bottom: 14px; background: #fff; }
+.question p { font-weight: bold; margin-bottom: 8px; }
+.question label { font-weight: normal; margin: 4px 0; }
+.timer { font-size: 18px; font-weight: bold; color: #b3261e; }
+.grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+@media (max-width: 600px) { .grid { grid-template-columns: 1fr; } }
+.muted { color: #666; font-size: 14px; }
+.score-big { font-size: 28px; font-weight: bold; color: #1f3864; }
