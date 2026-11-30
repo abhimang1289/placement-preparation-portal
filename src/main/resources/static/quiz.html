@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Quiz — Placement Preparation Portal</title>
+<link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<header>
+  <h1>Placement Preparation Portal</h1>
+  <span><span id="timer" class="timer"></span> &nbsp; <button onclick="goDashboard()">Exit Quiz</button></span>
+</header>
+<main>
+  <div class="card" id="quizCard">
+    <h2 id="quizTitle">Loading quiz...</h2>
+    <div id="questions"></div>
+    <button id="submitBtn" onclick="submitQuiz()" style="display:none">Submit Answers</button>
+  </div>
+  <div class="card" id="resultCard" style="display:none">
+    <h2>Your Result</h2>
+    <p class="score-big" id="scoreText"></p>
+    <p id="detailText" class="muted"></p>
+    <a class="btn" href="/dashboard.html">Back to Dashboard</a>
+  </div>
+</main>
+<script>
+const params = new URLSearchParams(window.location.search);
+const category = params.get('category') || 'APTITUDE';
+let questions = [];
+let timeLeft = 10 * 60; // 10 minutes
+let timerId = null;
+
+async function loadQuiz() {
+  const res = await fetch('/api/quiz/start?category=' + category);
+  if (res.status === 401) { window.location.href = '/login.html'; return; }
+  const data = await res.json();
+  questions = data.questions || [];
+  document.getElementById('quizTitle').textContent = category + ' Quiz — ' + questions.length + ' questions';
+  document.getElementById('questions').innerHTML = questions.map((q, i) => `
+    <div class="question">
+      <p>Q${i + 1}. ${q.questionText}</p>
+      ${['A','B','C','D'].map(opt => `
+        <label><input type="radio" name="q${q.id}" value="${opt}"> ${opt}. ${q['option' + opt]}</label><br>
+      `).join('')}
+    </div>`).join('');
+  document.getElementById('submitBtn').style.display = 'inline-block';
+  startTimer();
+}
+
+function startTimer() {
+  updateTimer();
+  timerId = setInterval(() => {
+    timeLeft--;
+    updateTimer();
+    if (timeLeft <= 0) { clearInterval(timerId); submitQuiz(); }
+  }, 1000);
+}
+
+function updateTimer() {
+  const m = Math.floor(timeLeft / 60);
+  const s = timeLeft % 60;
+  document.getElementById('timer').textContent = 'Time left: ' + m + ':' + String(s).padStart(2, '0');
+}
+
+async function submitQuiz() {
+  if (timerId) clearInterval(timerId);
+  const answers = {};
+  questions.forEach(q => {
+    const picked = document.querySelector(`input[name="q${q.id}"]:checked`);
+    if (picked) answers[q.id] = picked.value;
+  });
+  const res = await fetch('/api/quiz/submit', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      category: category,
+      questionIds: questions.map(q => q.id),
+      answers: answers
+    })
+  });
+  const result = await res.json();
+  document.getElementById('quizCard').style.display = 'none';
+  document.getElementById('resultCard').style.display = 'block';
+  document.getElementById('scoreText').textContent =
+    'Score: ' + result.score + ' / ' + result.totalMarks;
+  document.getElementById('detailText').textContent =
+    result.correctCount + ' correct out of ' + result.totalQuestions +
+    ' questions (' + result.attempted + ' attempted) — ' + result.category + ' quiz.';
+}
+
+function goDashboard() {
+  if (confirm('Exit the quiz without submitting? Your answers will be lost.')) {
+    window.location.href = '/dashboard.html';
+  }
+}
+
+loadQuiz();
+</script>
+</body>
+</html>

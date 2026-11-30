@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Login — Placement Preparation Portal</title>
+<link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<header><h1>Placement Preparation Portal</h1><a href="/index.html">Home</a></header>
+<main>
+  <div class="card">
+    <h2>Login</h2>
+    <label>Email</label>
+    <input type="email" id="email" placeholder="you@example.com">
+    <label>Password</label>
+    <input type="password" id="password" placeholder="Password">
+    <button onclick="login()">Login</button>
+    <p id="loginMsg" class="error"></p>
+    <p class="muted">Demo student: demo@student.com / demo123 &nbsp;|&nbsp; Demo admin: admin@portal.com / admin123</p>
+  </div>
+
+  <div class="card">
+    <h2>New student? Register</h2>
+    <label>Name</label>
+    <input type="text" id="regName" placeholder="Your full name">
+    <label>Email</label>
+    <input type="email" id="regEmail" placeholder="you@example.com">
+    <label>Password</label>
+    <input type="password" id="regPassword" placeholder="Choose a password">
+    <button onclick="register()">Register</button>
+    <p id="regMsg" class="success"></p>
+  </div>
+</main>
+<script>
+async function post(url, body) {
+  const res = await fetch(url, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(body)
+  });
+  return { status: res.status, data: await res.json() };
+}
+
+async function login() {
+  const { status, data } = await post('/api/auth/login', {
+    email: document.getElementById('email').value,
+    password: document.getElementById('password').value
+  });
+  if (status !== 200) {
+    document.getElementById('loginMsg').textContent = data.error || 'Login failed';
+    return;
+  }
+  window.location.href = data.role === 'ADMIN' ? '/admin.html' : '/dashboard.html';
+}
+
+async function register() {
+  const { status, data } = await post('/api/auth/register', {
+    name: document.getElementById('regName').value,
+    email: document.getElementById('regEmail').value,
+    password: document.getElementById('regPassword').value
+  });
+  if (status !== 200) {
+    document.getElementById('regMsg').className = 'error';
+    document.getElementById('regMsg').textContent = data.error || 'Registration failed';
+    return;
+  }
+  document.getElementById('regMsg').className = 'success';
+  document.getElementById('regMsg').textContent = data.message + ' Now login above.';
+}
+</script>
+</body>
+</html>

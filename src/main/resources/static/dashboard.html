@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Dashboard — Placement Preparation Portal</title>
+<link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<header>
+  <h1>Placement Preparation Portal</h1>
+  <span><span id="userName"></span> &nbsp;|&nbsp; <button onclick="logout()">Logout</button></span>
+</header>
+<main>
+  <div class="card">
+    <h2>Welcome, <span id="welcomeName"></span></h2>
+    <p class="muted">Pick a quiz category. Each quiz has 10 questions and a 10-minute timer. Your score shows instantly.</p>
+    <div class="grid">
+      <div>
+        <h3>Aptitude Quiz</h3>
+        <p class="muted">Quant, logical reasoning and verbal questions.</p>
+        <button onclick="startQuiz('APTITUDE')">Start Aptitude Quiz</button>
+      </div>
+      <div>
+        <h3>Technical Quiz</h3>
+        <p class="muted">Java, DBMS, OS, networking and data structures.</p>
+        <button onclick="startQuiz('TECHNICAL')">Start Technical Quiz</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>My Resume</h2>
+    <p id="resumeStatus" class="muted">No resume uploaded yet.</p>
+    <input type="file" id="resumeFile" accept=".pdf,.doc,.docx">
+    <button onclick="uploadResume()">Upload Resume</button>
+    <a id="resumeLink" class="btn secondary" href="/api/resume/mine" style="display:none">Download My Resume</a>
+    <p id="resumeMsg" class="success"></p>
+  </div>
+
+  <div class="card">
+    <h2>My Past Results</h2>
+    <table>
+      <thead><tr><th>Category</th><th>Score</th><th>Correct</th><th>Date</th></tr></thead>
+      <tbody id="resultsBody"><tr><td colspan="4">Loading...</td></tr></tbody>
+    </table>
+  </div>
+</main>
+<script>
+async function loadMe() {
+  const res = await fetch('/api/auth/me');
+  if (res.status === 401) { window.location.href = '/login.html'; return; }
+  const me = await res.json();
+  document.getElementById('userName').textContent = me.name;
+  document.getElementById('welcomeName').textContent = me.name;
+  if (me.resumeFileName) {
+    document.getElementById('resumeStatus').textContent = 'Uploaded: ' + me.resumeFileName;
+    document.getElementById('resumeLink').style.display = 'inline-block';
+  }
+}
+
+async function loadResults() {
+  const res = await fetch('/api/quiz/my-results');
+  const rows = await res.json();
+  const body = document.getElementById('resultsBody');
+  if (!rows.length) { body.innerHTML = '<tr><td colspan="4">No attempts yet. Take a quiz!</td></tr>'; return; }
+  body.innerHTML = rows.map(r =>
+    `<tr><td>${r.category}</td><td>${r.score} / ${r.totalMarks}</td><td>${r.correctCount} / ${r.totalQuestions}</td><td>${r.attemptedAt.replace('T', ' ').slice(0, 19)}</td></tr>`
+  ).join('');
+}
+
+function startQuiz(category) {
+  window.location.href = '/quiz.html?category=' + category;
+}
+
+async function uploadResume() {
+  const file = document.getElementById('resumeFile').files[0];
+  if (!file) { document.getElementById('resumeMsg').textContent = 'Please choose a file first.'; return; }
+  const form = new FormData();
+  form.append('file', file);
+  const res = await fetch('/api/resume/upload', { method: 'POST', body: form });
+  const data = await res.json();
+  document.getElementById('resumeMsg').textContent = data.message || data.error || '';
+  if (res.ok) loadMe();
+}
+
+async function logout() {
+  await fetch('/api/auth/logout', { method: 'POST' });
+  window.location.href = '/login.html';
+}
+
+loadMe();
+loadResults();
+</script>
+</body>
+</html>

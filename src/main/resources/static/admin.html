@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Admin Panel — Placement Preparation Portal</title>
+<link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<header>
+  <h1>Placement Preparation Portal — Admin</h1>
+  <span><span id="userName"></span> &nbsp;|&nbsp; <button onclick="logout()">Logout</button></span>
+</header>
+<main>
+  <div class="card">
+    <h2>Add / Edit Question</h2>
+    <input type="hidden" id="qId">
+    <label>Category</label>
+    <select id="qCategory"><option value="APTITUDE">APTITUDE</option><option value="TECHNICAL">TECHNICAL</option></select>
+    <label>Question</label>
+    <textarea id="qText" rows="2" placeholder="Question text"></textarea>
+    <label>Option A</label><input type="text" id="qA">
+    <label>Option B</label><input type="text" id="qB">
+    <label>Option C</label><input type="text" id="qC">
+    <label>Option D</label><input type="text" id="qD">
+    <label>Correct Option</label>
+    <select id="qCorrect"><option value="A">A</option><option value="B">B</option><option value="C">C</option><option value="D">D</option></select>
+    <br>
+    <button onclick="saveQuestion()">Save Question</button>
+    <button class="secondary" onclick="clearForm()">Clear</button>
+    <p id="qMsg" class="success"></p>
+  </div>
+
+  <div class="card">
+    <h2>All Questions</h2>
+    <table>
+      <thead><tr><th>Category</th><th>Question</th><th>Correct</th><th>Actions</th></tr></thead>
+      <tbody id="questionsBody"><tr><td colspan="4">Loading...</td></tr></tbody>
+    </table>
+  </div>
+
+  <div class="card">
+    <h2>All Students</h2>
+    <table>
+      <thead><tr><th>Name</th><th>Email</th><th>Resume</th><th>Joined</th></tr></thead>
+      <tbody id="studentsBody"><tr><td colspan="4">Loading...</td></tr></tbody>
+    </table>
+  </div>
+
+  <div class="card">
+    <h2>All Results</h2>
+    <table>
+      <thead><tr><th>Student</th><th>Category</th><th>Score</th><th>Correct</th><th>Date</th></tr></thead>
+      <tbody id="resultsBody"><tr><td colspan="5">Loading...</td></tr></tbody>
+    </table>
+  </div>
+</main>
+<script>
+let allQuestions = [];
+
+async function loadMe() {
+  const res = await fetch('/api/auth/me');
+  if (res.status === 401) { window.location.href = '/login.html'; return; }
+  const me = await res.json();
+  if (me.role !== 'ADMIN') { window.location.href = '/dashboard.html'; return; }
+  document.getElementById('userName').textContent = me.name;
+}
+
+async function loadQuestions() {
+  const res = await fetch('/api/admin/questions');
+  allQuestions = await res.json();
+  document.getElementById('questionsBody').innerHTML = allQuestions.map(q =>
+    `<tr><td>${q.category}</td><td>${q.questionText}</td><td>${q.correctOption}</td>
+     <td><button class="small" onclick="editQuestion(${q.id})">Edit</button>
+     <button class="small danger" onclick="deleteQuestion(${q.id})">Delete</button></td></tr>`
+  ).join('');
+}
+
+async function loadStudents() {
+  const res = await fetch('/api/admin/students');
+  const rows = await res.json();
+  document.getElementById('studentsBody').innerHTML = rows.map(s =>
+    `<tr><td>${s.name}</td><td>${s.email}</td>
+     <td>${s.resumeFileName ? `<a href="/api/resume/student/${s.id}">${s.resumeFileName}</a>` : 'Not uploaded'}</td>
+     <td>${s.createdAt.replace('T', ' ').slice(0, 19)}</td></tr>`
+  ).join('');
+}
+
+async function loadResults() {
+  const res = await fetch('/api/admin/results');
+  const rows = await res.json();
+  document.getElementById('resultsBody').innerHTML = rows.length ? rows.map(r =>
+    `<tr><td>${r.studentName} (${r.studentEmail})</td><td>${r.category}</td><td>${r.score} / ${r.totalMarks}</td><td>${r.correctCount} / ${r.totalQuestions}</td><td>${r.attemptedAt.replace('T', ' ').slice(0, 19)}</td></tr>`
+  ).join('') : '<tr><td colspan="5">No attempts yet.</td></tr>';
+}
+
+function editQuestion(id) {
+  const q = allQuestions.find(x => x.id === id);
+  if (!q) return;
+  document.getElementById('qId').value = q.id;
+  document.getElementById('qCategory').value = q.category;
+  document.getElementById('qText').value = q.questionText;
+  document.getElementById('qA').value = q.optionA;
+  document.getElementById('qB').value = q.optionB;
+  document.getElementById('qC').value = q.optionC;
+  document.getElementById('qD').value = q.optionD;
+  document.getElementById('qCorrect').value = q.correctOption;
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function clearForm() {
+  ['qId','qText','qA','qB','qC','qD'].forEach(id => document.getElementById(id).value = '');
+  document.getElementById('qMsg').textContent = '';
+}
+
+async function saveQuestion() {
+  const id = document.getElementById('qId').value;
+  const body = {
+    category: document.getElementById('qCategory').value,
+    questionText: document.getElementById('qText').value,
+    optionA: document.getElementById('qA').value,
+    optionB: document.getElementById('qB').value,
+    optionC: document.getElementById('qC').value,
+    optionD: document.getElementById('qD').value,
+    correctOption: document.getElementById('qCorrect').value,
+    marks: 1
+  };
+  const res = await fetch(id ? '/api/admin/questions/' + id : '/api/admin/questions', {
+    method: id ? 'PUT' : 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(body)
+  });
+  if (res.ok) {
+    document.getElementById('qMsg').textContent = 'Saved.';
+    clearForm();
+    loadQuestions();
+  } else {
+    document.getElementById('qMsg').textContent = 'Failed to save. Fill all fields.';
+  }
+}
+
+async function deleteQuestion(id) {
+  if (!confirm('Delete this question?')) return;
+  await fetch('/api/admin/questions/' + id, { method: 'DELETE' });
+  loadQuestions();
+}
+
+async function logout() {
+  await fetch('/api/auth/logout', { method: 'POST' });
+  window.location.href = '/login.html';
+}
+
+loadMe();
+loadQuestions();
+loadStudents();
+loadResults();
+</script>
+</body>
+</html>
