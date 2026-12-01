@@ -2,27 +2,35 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Quiz — Placement Preparation Portal</title>
 <link rel="stylesheet" href="/css/style.css">
 </head>
-<body>
-<header>
-  <h1>Placement Preparation Portal</h1>
-  <span><span id="timer" class="timer"></span> &nbsp; <button onclick="goDashboard()">Exit Quiz</button></span>
+<body class="app-blue">
+<header class="site-header">
+  <a class="brand" href="/dashboard.html"><span class="brand-mark">P</span> Placement Preparation Portal</a>
+  <span class="quiz-head-right"><span id="timer" class="timer"></span><button class="btn-header" onclick="goDashboard()">Exit Quiz</button></span>
 </header>
-<main>
+<main class="quiz-main">
   <div class="card" id="quizCard">
+    <p class="eyebrow">Timed quiz &middot; 10 minutes</p>
     <h2 id="quizTitle">Loading quiz...</h2>
     <div id="questions"></div>
-    <button id="submitBtn" onclick="submitQuiz()" style="display:none">Submit Answers</button>
+    <button id="submitBtn" class="btn-accent btn-block" onclick="submitQuiz()" style="display:none">Submit Answers</button>
   </div>
-  <div class="card" id="resultCard" style="display:none">
+  <div class="card result-card" id="resultCard" style="display:none">
+    <p class="eyebrow">Quiz complete</p>
     <h2>Your Result</h2>
     <p class="score-big" id="scoreText"></p>
     <p id="detailText" class="muted"></p>
-    <a class="btn" href="/dashboard.html">Back to Dashboard</a>
+    <a class="btn btn-accent" href="/dashboard.html">Back to Dashboard</a>
   </div>
 </main>
+
+<footer class="app-footer">
+  <p>100% free &middot; No hidden charges &middot; No installation</p>
+  <p>&copy; 2026 Placement Preparation Portal &mdash; Practice. Score. Get placed.</p>
+</footer>
 <script>
 const params = new URLSearchParams(window.location.search);
 const category = params.get('category') || 'APTITUDE';
