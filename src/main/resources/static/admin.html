@@ -2,58 +2,101 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Admin Panel — Placement Preparation Portal</title>
 <link rel="stylesheet" href="/css/style.css">
 </head>
-<body>
-<header>
-  <h1>Placement Preparation Portal — Admin</h1>
-  <span><span id="userName"></span> &nbsp;|&nbsp; <button onclick="logout()">Logout</button></span>
+<body class="app-blue">
+<header class="site-header">
+  <a class="brand" href="/admin.html"><span class="brand-mark">P</span> Placement Preparation Portal <span class="badge-admin">Admin</span></a>
+  <nav class="nav-links">
+    <a href="#questions">Questions</a>
+    <a href="#students">Students</a>
+    <a href="#results">Results</a>
+  </nav>
+  <span class="user-chip"><span id="userName"></span><button class="btn-header" onclick="logout()">Logout</button></span>
 </header>
+
+<section class="page-hero">
+  <div class="page-hero-inner">
+    <p class="eyebrow eyebrow-light">Admin control panel</p>
+    <h1>Manage questions, students &amp; results</h1>
+    <p>Add, edit and delete quiz questions, and review every student and attempt &mdash; all in one place.</p>
+  </div>
+</section>
+
 <main>
   <div class="card">
     <h2>Add / Edit Question</h2>
     <input type="hidden" id="qId">
-    <label>Category</label>
-    <select id="qCategory"><option value="APTITUDE">APTITUDE</option><option value="TECHNICAL">TECHNICAL</option></select>
-    <label>Question</label>
-    <textarea id="qText" rows="2" placeholder="Question text"></textarea>
-    <label>Option A</label><input type="text" id="qA">
-    <label>Option B</label><input type="text" id="qB">
-    <label>Option C</label><input type="text" id="qC">
-    <label>Option D</label><input type="text" id="qD">
-    <label>Correct Option</label>
-    <select id="qCorrect"><option value="A">A</option><option value="B">B</option><option value="C">C</option><option value="D">D</option></select>
-    <br>
-    <button onclick="saveQuestion()">Save Question</button>
-    <button class="secondary" onclick="clearForm()">Clear</button>
+    <div class="form-grid">
+      <div>
+        <label for="qCategory">Category</label>
+        <select id="qCategory"><option value="APTITUDE">APTITUDE</option><option value="TECHNICAL">TECHNICAL</option></select>
+      </div>
+      <div>
+        <label for="qCorrect">Correct Option</label>
+        <select id="qCorrect"><option value="A">A</option><option value="B">B</option><option value="C">C</option><option value="D">D</option></select>
+      </div>
+      <div class="span-2">
+        <label for="qText">Question</label>
+        <textarea id="qText" rows="2" placeholder="Question text"></textarea>
+      </div>
+      <div>
+        <label for="qA">Option A</label><input type="text" id="qA">
+      </div>
+      <div>
+        <label for="qB">Option B</label><input type="text" id="qB">
+      </div>
+      <div>
+        <label for="qC">Option C</label><input type="text" id="qC">
+      </div>
+      <div>
+        <label for="qD">Option D</label><input type="text" id="qD">
+      </div>
+    </div>
+    <div class="form-actions">
+      <button class="btn-accent" onclick="saveQuestion()">Save Question</button>
+      <button class="secondary" onclick="clearForm()">Clear</button>
+    </div>
     <p id="qMsg" class="success"></p>
   </div>
 
-  <div class="card">
+  <div class="card" id="questions">
     <h2>All Questions</h2>
-    <table>
-      <thead><tr><th>Category</th><th>Question</th><th>Correct</th><th>Actions</th></tr></thead>
-      <tbody id="questionsBody"><tr><td colspan="4">Loading...</td></tr></tbody>
-    </table>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Category</th><th>Question</th><th>Correct</th><th>Actions</th></tr></thead>
+        <tbody id="questionsBody"><tr><td colspan="4">Loading...</td></tr></tbody>
+      </table>
+    </div>
   </div>
 
-  <div class="card">
+  <div class="card" id="students">
     <h2>All Students</h2>
-    <table>
-      <thead><tr><th>Name</th><th>Email</th><th>Resume</th><th>Joined</th></tr></thead>
-      <tbody id="studentsBody"><tr><td colspan="4">Loading...</td></tr></tbody>
-    </table>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Name</th><th>Email</th><th>Resume</th><th>Joined</th></tr></thead>
+        <tbody id="studentsBody"><tr><td colspan="4">Loading...</td></tr></tbody>
+      </table>
+    </div>
   </div>
 
-  <div class="card">
+  <div class="card" id="results">
     <h2>All Results</h2>
-    <table>
-      <thead><tr><th>Student</th><th>Category</th><th>Score</th><th>Correct</th><th>Date</th></tr></thead>
-      <tbody id="resultsBody"><tr><td colspan="5">Loading...</td></tr></tbody>
-    </table>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Student</th><th>Category</th><th>Score</th><th>Correct</th><th>Date</th></tr></thead>
+        <tbody id="resultsBody"><tr><td colspan="5">Loading...</td></tr></tbody>
+      </table>
+    </div>
   </div>
 </main>
+
+<footer class="app-footer">
+  <p>100% free &middot; No hidden charges &middot; No installation</p>
+  <p>&copy; 2026 Placement Preparation Portal &mdash; Practice. Score. Get placed.</p>
+</footer>
 <script>
 let allQuestions = [];
 
