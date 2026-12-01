@@ -2,49 +2,71 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Dashboard — Placement Preparation Portal</title>
 <link rel="stylesheet" href="/css/style.css">
 </head>
-<body>
-<header>
-  <h1>Placement Preparation Portal</h1>
-  <span><span id="userName"></span> &nbsp;|&nbsp; <button onclick="logout()">Logout</button></span>
+<body class="app-blue">
+<header class="site-header">
+  <a class="brand" href="/dashboard.html"><span class="brand-mark">P</span> Placement Preparation Portal</a>
+  <nav class="nav-links">
+    <a href="#quizzes">Quizzes</a>
+    <a href="#resume">My Resume</a>
+    <a href="#results">Past Results</a>
+  </nav>
+  <span class="user-chip"><span id="userName"></span><button class="btn-header" onclick="logout()">Logout</button></span>
 </header>
+
+<section class="page-hero">
+  <div class="page-hero-inner">
+    <p class="eyebrow eyebrow-light">Student dashboard</p>
+    <h1>Welcome, <span id="welcomeName"></span></h1>
+    <p>Pick a quiz category. Each quiz has 10 questions and a 10-minute timer. Your score shows instantly.</p>
+  </div>
+</section>
+
 <main>
-  <div class="card">
-    <h2>Welcome, <span id="welcomeName"></span></h2>
-    <p class="muted">Pick a quiz category. Each quiz has 10 questions and a 10-minute timer. Your score shows instantly.</p>
-    <div class="grid">
-      <div>
-        <h3>Aptitude Quiz</h3>
-        <p class="muted">Quant, logical reasoning and verbal questions.</p>
-        <button onclick="startQuiz('APTITUDE')">Start Aptitude Quiz</button>
-      </div>
-      <div>
-        <h3>Technical Quiz</h3>
-        <p class="muted">Java, DBMS, OS, networking and data structures.</p>
-        <button onclick="startQuiz('TECHNICAL')">Start Technical Quiz</button>
-      </div>
+  <div class="quiz-grid" id="quizzes">
+    <div class="feature-card">
+      <div class="feature-icon tint-amber">&#9719;</div>
+      <h3>Aptitude Quiz</h3>
+      <p>Quant, logical reasoning and verbal questions &mdash; the exact mix campus tests use.</p>
+      <button class="btn-accent" onclick="startQuiz('APTITUDE')">Start Aptitude Quiz</button>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon tint-blue">&lt;/&gt;</div>
+      <h3>Technical Quiz</h3>
+      <p>Java, DBMS, OS, networking and data structures &mdash; 10 questions, 10 minutes.</p>
+      <button class="btn-accent" onclick="startQuiz('TECHNICAL')">Start Technical Quiz</button>
     </div>
   </div>
 
-  <div class="card">
+  <div class="card" id="resume">
     <h2>My Resume</h2>
     <p id="resumeStatus" class="muted">No resume uploaded yet.</p>
-    <input type="file" id="resumeFile" accept=".pdf,.doc,.docx">
-    <button onclick="uploadResume()">Upload Resume</button>
-    <a id="resumeLink" class="btn secondary" href="/api/resume/mine" style="display:none">Download My Resume</a>
+    <div class="resume-row">
+      <input type="file" id="resumeFile" accept=".pdf,.doc,.docx">
+      <button onclick="uploadResume()">Upload Resume</button>
+      <a id="resumeLink" class="btn secondary" href="/api/resume/mine" style="display:none">Download My Resume</a>
+    </div>
     <p id="resumeMsg" class="success"></p>
   </div>
 
-  <div class="card">
+  <div class="card" id="results">
     <h2>My Past Results</h2>
-    <table>
-      <thead><tr><th>Category</th><th>Score</th><th>Correct</th><th>Date</th></tr></thead>
-      <tbody id="resultsBody"><tr><td colspan="4">Loading...</td></tr></tbody>
-    </table>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Category</th><th>Score</th><th>Correct</th><th>Date</th></tr></thead>
+        <tbody id="resultsBody"><tr><td colspan="4">Loading...</td></tr></tbody>
+      </table>
+    </div>
   </div>
 </main>
+
+<footer class="app-footer">
+  <p>100% free &middot; No hidden charges &middot; No installation</p>
+  <p>&copy; 2026 Placement Preparation Portal &mdash; Practice. Score. Get placed.</p>
+</footer>
 <script>
 async function loadMe() {
   const res = await fetch('/api/auth/me');
